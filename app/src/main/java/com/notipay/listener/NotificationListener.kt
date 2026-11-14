@@ -50,6 +50,7 @@ class NotificationListener : NotificationListenerService() {
 
         val text = textParts.joinToString(" · ")
         if (text.isBlank()) return
+        if (!looksLikePayment(text)) return
 
         val dedupeKey = "${statusBarNotification.key}|$text"
         val now = System.currentTimeMillis()
@@ -90,5 +91,34 @@ class NotificationListener : NotificationListenerService() {
 
     override fun onNotificationRemoved(sbn: StatusBarNotification?) {
         // No action needed. Notifications are forwarded only when posted.
+    }
+
+    private fun looksLikePayment(text: String): Boolean {
+        val source = text.lowercase()
+        val incoming = listOf(
+            "received",
+            "money received",
+            "you received",
+            "sent you",
+            "credited",
+            "diterima",
+            "masuk",
+            "menerima",
+            "cash in",
+        )
+        val outgoing = listOf(
+            "you sent",
+            "sent to",
+            "transferred to",
+            "paid to",
+            "payment to",
+            "dikirim",
+            "terkirim",
+            "mengirim",
+            "withdraw",
+        )
+        val hasIncoming = incoming.any { source.contains(it) }
+        val hasOutgoing = outgoing.any { source.contains(it) }
+        return hasIncoming && !hasOutgoing
     }
 }

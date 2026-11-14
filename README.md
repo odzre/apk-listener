@@ -7,6 +7,8 @@ Repository website: https://github.com/odzre/web-listener
 ## Fitur
 
 - Checklist aplikasi yang dipantau (hanya notifikasi dari paket terpilih yang dikirim).
+- Dukungan Philippines (PHP) termasuk Maya (`com.maya.ph`), otomatis dicentang saat pertama membuka aplikasi.
+- Hanya notifikasi uang masuk yang dikirim (`You received ₱4,250.00 from ...`); notifikasi keluar diabaikan.
 - URL callback dan API key merchant.
 - Callback melalui WorkManager dengan retry otomatis saat jaringan bermasalah.
 - Foreground service agar listener tetap berjalan saat aplikasi ditutup.
@@ -36,7 +38,7 @@ Hasil build:
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Perubahan versi **1.1.0**: console log notifikasi, status callback per log, salin/hapus log, dan perbaikan scroll daftar aplikasi.
+Perubahan versi **1.2.0**: dukungan Philippines (PHP/Maya), filter notifikasi uang masuk, dan auto-centang aplikasi Maya.
 
 APK yang sudah tersedia di repository:
 

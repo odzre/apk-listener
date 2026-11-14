@@ -182,6 +182,10 @@ class MainActivity : AppCompatActivity() {
                     .sortedBy { it.label.lowercase(Locale.getDefault()) }
                     .toList()
             }
+            val installed = apps.map { it.packageName }
+            val defaults = Prefs.ensureDefaultPackages(this@MainActivity, installed)
+            selectedPackages.clear()
+            selectedPackages.addAll(defaults)
             adapter.submit(apps)
             binding.appSearch.isEnabled = true
         }

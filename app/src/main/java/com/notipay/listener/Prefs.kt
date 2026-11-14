@@ -19,6 +19,15 @@ object Prefs {
     private const val KEY_LAST_STATUS = "last_status"
     private const val KEY_LAST_TIME = "last_time"
     private const val KEY_LAST_BODY = "last_body"
+    private const val KEY_DEFAULT_APPS = "default_apps_applied"
+
+    // Aplikasi pembayaran yang otomatis dicentang saat pertama kali membuka aplikasi.
+    val DEFAULT_PACKAGES = setOf(
+        "com.maya.ph",
+        "com.maya.maya",
+        "com.paymaya",
+        "com.paymaya.paymaya",
+    )
 
     fun get(context: Context): SharedPreferences =
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -46,6 +55,21 @@ object Prefs {
             .putString(KEY_DEVICE, deviceId.trim())
             .putStringSet(KEY_APPS, packages.toSet())
             .apply()
+    }
+
+    fun ensureDefaultPackages(context: Context, installedPackages: Collection<String>): Set<String> {
+        val prefs = get(context)
+        val current = selectedPackages(context)
+        if (prefs.getBoolean(KEY_DEFAULT_APPS, false)) return current
+        val additions = DEFAULT_PACKAGES.filter { installedPackages.contains(it) }
+        if (additions.isNotEmpty()) {
+            current.addAll(additions)
+            prefs.edit()
+                .putStringSet(KEY_APPS, current.toSet())
+                .putBoolean(KEY_DEFAULT_APPS, true)
+                .apply()
+        }
+        return current
     }
 
     fun isServiceEnabled(context: Context): Boolean = get(context).getBoolean(KEY_SERVICE, false)
