@@ -27,6 +27,8 @@ object Prefs {
         "com.maya.maya",
         "com.paymaya",
         "com.paymaya.paymaya",
+        "com.paytm.business",
+        "net.one97.paytm",
     )
 
     fun get(context: Context): SharedPreferences =

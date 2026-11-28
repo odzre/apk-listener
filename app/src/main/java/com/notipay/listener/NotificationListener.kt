@@ -50,7 +50,7 @@ class NotificationListener : NotificationListenerService() {
 
         val text = textParts.joinToString(" · ")
         if (text.isBlank()) return
-        if (!looksLikePayment(text)) return
+        if (!looksLikePayment("$title $text")) return
 
         val dedupeKey = "${statusBarNotification.key}|$text"
         val now = System.currentTimeMillis()

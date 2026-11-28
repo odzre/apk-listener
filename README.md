@@ -7,7 +7,8 @@ Repository website: https://github.com/odzre/web-listener
 ## Fitur
 
 - Checklist aplikasi yang dipantau (hanya notifikasi dari paket terpilih yang dikirim).
-- Dukungan Philippines (PHP) termasuk Maya (`com.maya.ph`), otomatis dicentang saat pertama membuka aplikasi.
+- Dukungan Philippines (PHP/Maya) dan India (INR/Paytm for Business), otomatis dicentang saat pertama membuka aplikasi.
+- Contoh notifikasi India: `₹5.00 Received from Mr GOURAV MANDAL` dari Paytm for Business (`com.paytm.business`).
 - Hanya notifikasi uang masuk yang dikirim (`You received ₱4,250.00 from ...`); notifikasi keluar diabaikan.
 - URL callback dan API key merchant.
 - Callback melalui WorkManager dengan retry otomatis saat jaringan bermasalah.
@@ -38,6 +39,8 @@ Hasil build:
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
+Perubahan versi **1.3.0**: dukungan India (INR/Paytm for Business), auto-centang aplikasi Paytm, dan deteksi notifikasi memakai gabungan judul + teks.
+
 Perubahan versi **1.2.0**: dukungan Philippines (PHP/Maya), filter notifikasi uang masuk, dan auto-centang aplikasi Maya.
 
 APK yang sudah tersedia di repository:
@@ -54,7 +57,7 @@ Untuk release build, tambahkan signing config sendiri di `app/build.gradle.kts`.
 2. Buka aplikasi → **Buka** pada kartu **Akses notifikasi** → aktifkan **NotiPay Listener**.
 3. Login ke website NotiPay → **Pengaturan**.
 4. Salin **API key** dan **URL callback** ke aplikasi.
-5. Centang aplikasi pembayaran yang ingin dipantau (DANA, GoPay, Touch 'n Go, dan lainnya).
+5. Centang aplikasi pembayaran yang ingin dipantau (DANA, GoPay, Touch 'n Go, Paytm, dan lainnya).
 6. Tekan **Tes koneksi callback**.
 7. Aktifkan **Listener background**, lalu tekan **Simpan & jalankan**.
 8. Nonaktifkan optimasi baterai jika callback tidak masuk pada perangkat tertentu.
